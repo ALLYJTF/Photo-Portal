@@ -32,6 +32,10 @@
 			margin: 5px;
 		}
 
+		/* ASSGINMENT 1 -- Style the Search functions UI (R5 pt.2)*/ 
+		.search_label { padding-left: 10px; }
+		.search_input, .search_button { margin-left: 10px; }
+
 		/* Mark input boxes that gets an error on validation: */
 		input.invalid {
 			background-color: #ffdddd;
@@ -53,11 +57,13 @@
 		// Store the photos in memory in this map
 		var photos = {};
 
-		// Requirement 7
-		// Store the photo metadata in this map (key: photo_name; value: {date_taken:<>, tags:<>})
+		// Photo metadata in this map (key: photo_name; value: {date_taken:<>, tags:<>})
 		var photos_metadata = {};
 
-		// TODO: Requirement 5: Add search function with alert
+		// ASSIGNEMENT 1 -- Search function w. alert (R5 pt.3)
+		function search_tags() {
+			alert("TODO");
+		}
 
 		function store_photo() {
 			let photo = document.getElementById("photo_name").files[0];
@@ -71,7 +77,7 @@
 			console.log(photo_name);
 
 
-			// ASSIGNMENT 1 -- File is of type "image"
+			// ASSIGNMENT 1 -- File is of type "image" (R3)
 			photo_type = photo.type;
 			if (!photo_type.startsWith("image/")) {
 				alert("File must be an image.")
@@ -97,7 +103,7 @@
 					alert("Month format is incorrect. Should be one or two digits.");
 					return;
 				}
-				// ASSIGNMENT 1 -- Add checks for the Date input.
+				// ASSIGNMENT 1 -- Add checks for the Date input (R2)
 
 				// 2.1 Validate Month
 				month_valid = parseInt(month) >= 1 && parseInt(month) <= 12;
@@ -112,7 +118,7 @@
 					alert("Year format is incorrect. Should be four digits")
 				}
 
-				// TODO 2.3 Validate Day STRICTER THING
+				// 2.3 Validate Day
 				day_valid_regex = /^\d{1,2}$/;
 				d_format1 = day.match(day_valid_regex);
 				if (!d_format1) {
@@ -124,15 +130,19 @@
 			tags_val = document.getElementById("tags").value;
 			console.log("Tags:" + tags_val);
 
-			// TODO: Requirement 7: Save the date_taken and tags in photos_metadata dictionary with key as photo_name.
+			// Assignment 1: Populate photos_metadata dictionary (R7)
+			photos_metadata[photo_name] = {date_taken, tags_val}
+			console.log("Photo Metadata", photos_metadata)
 
-			// TODO: Requirements 6.1, 6.2: Change the labels to anchor elements with photo name as the anchor text
+			// ASSIGNEMENT 1 -- Anchor elements for images (R6 pt.1 pt.2)
 			photo_details = document.createElement("li");
 			photo_details.setAttribute("id", photo_name + "-li");
-			photo_label = document.createElement("label");
-			photo_label.setAttribute("onclick", "show_photo('" + photo_name + "')");
-			photo_label.textContent = photo_name;
-			photo_details.appendChild(photo_label);
+			photo_details.setAttribute("id", photo_name + "-li");
+			img_anchor = document.createElement("a");
+			img_anchor.setAttribute("onclick", "show_photo('" + photo_name + "')");
+			img_anchor.textContent = photo_name;
+
+			photo_details.appendChild(img_anchor);
 			document.getElementById("photo_list").appendChild(photo_details);
 
 			// Add thumbnail
@@ -141,13 +151,13 @@
 			thumbnail_label = document.createElement("label");
 			thumbnail_label.textContent = photo_name;
 			thumbnail_img = document.createElement("img");
-
-			// TODO: Requirement 8: Set the height and width of the thumbnail_img
-			// hint: See img attributes https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img
 			thumbnail_img_id = photo_name + "-thumbnail-img";
 			photos[thumbnail_img_id] = photo;
 			thumbnail_img.setAttribute("id", thumbnail_img_id);
 			thumbnail_img.setAttribute("data-toggle", "modal");
+				// ASSIGNMENT 1: Set height & width of the thumbnail_img (R8)
+			thumbnail_img.setAttribute("width", "60");
+			thumbnail_img.setAttribute("height", "60");
 
 			// TODO: Requirement 9: Set the data-target for the thumbnail to be imageModal
 			// hint: See https://getbootstrap.com/docs/4.0/components/modal/#scrolling-long-content
@@ -161,18 +171,20 @@
 			thumbnail.appendChild(thumbnail_img);
 			document.getElementById("available_photos_list").appendChild(thumbnail);
 
-			// Requirement 6.3: Reset values of the input fields;
+			// ASSIGNMENT 1 -- Reset values of the input fields; (R6 pt.3)
 			document.getElementById("photo_name").value = "";
-			// Add similar for date_taken and tags.
+			document.getElementById("date_taken").value = "";
+			document.getElementById("tags").value = "";
 
 		}
 
-		// TODO: Requirement 7: Show photo details
+		// ASSIGNMENT 1: Show photo details (R7)
 		function show_photo(photo_name) {
-			// Assignment1 TODO: Add date_taken, tags to the alert.
-			// hint: use the photo_name to dereference photos_metadata dictionary to find the date and tags
-
-			alert("Photo:" + photo_name + " TODO: Add date, tags");
+			photo = photos_metadata[photo_name];
+			console.log(photo);
+			alert("Photo: " + photo_name + "\n" + 
+					"Date: " + photo.date_taken + "\n" +
+					"Tags: " + photo.tags_val);
 		}
 
 		function preview_photo(thumbnail_img_id) {
@@ -262,17 +274,19 @@
 				</div>
 				<hr>
 
-				<!-- TODO: Requirement 5: Add Search photos inputs -->
+				<!-- ASSIGNMENT 1: Search photos input (R5 pt.1)-->
 				<div class="row">
-					<label style="padding-left: 10px" ">Search (with tags)</label>
-					<input type=" text" style="margin-left: 10px" name="search" id="tags_input">
-						<button style="margin-left: 10px">Search</button>
+					<label class="search_label" ">Search (with tags)</label>
+					<input class="search_input" type=" text" name="search" id="tags_input">
+					<button class="search_button" onclick="search_tags()">Search</button>
 				</div>
+				<hr>
 
 				<div class="row"> <!-- row2 -->
 					<div>
-						<ol id="photo_list">
-						</ol>
+						<!-- ASSGINEMT 1: Add as unordered list (R6 pt.1) -->
+						<ul id="photo_list">
+						</ul>
 					</div>
 				</div> <!-- row2 -->
 			</div>
@@ -300,7 +314,7 @@
 							</tr>
 
 							<!-- ASSIGNMENT 1: Added Tags Input (R1)-->
-							<!-- Make sure that the tags input that you will add has the id "tags" -->
+							 <!-- TODO COMMA SEPARATED LIST??? -->
 							<tr>
 								<td><label>Tags</label></td>
 								<td><input type="text" name="tags" id="tags"></td>

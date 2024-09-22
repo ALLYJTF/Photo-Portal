@@ -12,6 +12,10 @@
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
 		integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
+
+	<!-- ================================================================================= -->
+	<!-- STYLING  -->
+
 	<style type="text/css">
 		/* Style the form */
 		#regForm {
@@ -42,6 +46,9 @@
 		}
 	</style>
 
+	<!-- ================================================================================= -->
+	<!-- JAVASCRIPT IMPORTS  -->
+
 	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
 		integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
 		crossorigin="anonymous"></script>
@@ -52,6 +59,16 @@
 		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
 		crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+	<!-- ================================================================================= -->
+	<!-- JAVASCRIPT FUNCTIONS  -->
+
+	<!-- 	store_photo() 	 	contains some validations of photo (name, date, tags, filetype) -->
+	<!-- 						populate photo metadata -->
+	<!-- 	show_photo() 	 	shows photo details  -->
+	<!-- 	preview_photo()		opens up modal -->
+
 	<script>
 
 		// Store the photos in memory in this map
@@ -126,15 +143,13 @@
 				}
 
 			}
-
 			tags_val = document.getElementById("tags").value;
 			console.log("Tags:" + tags_val);
 
-			// Assignment 1: Populate photos_metadata dictionary (R7)
+				// Assignment 1 -- Populate photos_metadata dictionary (R7)
 			photos_metadata[photo_name] = {date_taken, tags_val}
 			console.log("Photo Metadata", photos_metadata)
-
-			// ASSIGNEMENT 1 -- Anchor elements for images (R6 pt.1 pt.2)
+				// ASSIGNEMENT 1 -- Anchor elements for images (R6 pt.1 pt.2)
 			photo_details = document.createElement("li");
 			photo_details.setAttribute("id", photo_name + "-li");
 			photo_details.setAttribute("id", photo_name + "-li");
@@ -148,6 +163,7 @@
 			// Add thumbnail
 			thumbnail = document.createElement("li");
 			thumbnail.setAttribute("id", photo_name + "-thumbnail-li");
+
 			thumbnail_label = document.createElement("label");
 			thumbnail_label.textContent = photo_name;
 			thumbnail_img = document.createElement("img");
@@ -155,14 +171,13 @@
 			photos[thumbnail_img_id] = photo;
 			thumbnail_img.setAttribute("id", thumbnail_img_id);
 			thumbnail_img.setAttribute("data-toggle", "modal");
-				// ASSIGNMENT 1: Set height & width of the thumbnail_img (R8)
+				// ASSIGNMENT 1 -- Set height & width of the thumbnail_img (R8)
 			thumbnail_img.setAttribute("width", "60");
 			thumbnail_img.setAttribute("height", "60");
-
-			// TODO: Requirement 9: Set the data-target for the thumbnail to be imageModal
-			// hint: See https://getbootstrap.com/docs/4.0/components/modal/#scrolling-long-content
-
 			thumbnail_img.setAttribute("onclick", "preview_photo('" + thumbnail_img_id + "')");
+
+				// ASSIGNMENT 1 -- Set the data-target for the thumbnail to be imageModal (R9)
+			thumbnail_img.setAttribute("data-target", "#imageModal"); 
 			thumbnail_img.src = URL.createObjectURL(photo);
 			thumbnail_img.onload = () => {
 				URL.revokeObjectURL(thumbnail_img.src);
@@ -178,7 +193,7 @@
 
 		}
 
-		// ASSIGNMENT 1: Show photo details (R7)
+		// ASSIGNMENT 1 -- Show photo details (R7)
 		function show_photo(photo_name) {
 			photo = photos_metadata[photo_name];
 			console.log(photo);
@@ -194,7 +209,17 @@
 				previousImg.parentNode.removeChild(previousImg);
 			}
 
-			// TODO: Requirement 9: Show the original photo; 
+			// ASSIGNMENT 1 -- Show the original photo (R9) 
+			photo_ele = document.createElement('img');
+			photo_ele.setAttribute("id", "preview-image");
+			photo_ele.src = URL.createObjectURL(photos[thumbnail_img_id]);
+
+			photo_ele.onload = () => {
+				URL.revokeObjectURL(photo_ele.src);
+		   	}
+			modal = document.getElementById("image-modal-body");
+			modal.appendChild(photo_ele);
+
 		}
 
 		function show_settings() {
@@ -314,7 +339,6 @@
 							</tr>
 
 							<!-- ASSIGNMENT 1: Added Tags Input (R1)-->
-							 <!-- TODO COMMA SEPARATED LIST??? -->
 							<tr>
 								<td><label>Tags</label></td>
 								<td><input type="text" name="tags" id="tags"></td>
